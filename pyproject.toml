@@ -1,0 +1,56 @@
+[project]
+name = "dashai-gbdt"
+version = "0.1.0"
+description = "Adds XGBoost, LightGBM, CatBoost and PerpetualBooster gradient boosting models to DashAI for tabular classification and regression."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  { name = "DashAI team" },
+  { email = "dashaisoftware@gmail.com" },
+]
+keywords = ["DashAI", "Model"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Plugins",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "dashAI>=0.11.0",
+    "numpy",
+    "xgboost>=2.0",
+    "lightgbm>=4.0",
+    "catboost>=1.2.8",
+    "perpetual>=2.5",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.entry-points.'dashai.plugins']
+XGBoostClassifier = "dashai_gbdt.xgboost_models:XGBoostClassifier"
+XGBoostRegression = "dashai_gbdt.xgboost_models:XGBoostRegression"
+LightGBMClassifier = "dashai_gbdt.lightgbm_models:LightGBMClassifier"
+LightGBMRegression = "dashai_gbdt.lightgbm_models:LightGBMRegression"
+CatBoostClassifier = "dashai_gbdt.catboost_models:CatBoostClassifier"
+CatBoostRegression = "dashai_gbdt.catboost_models:CatBoostRegression"
+PerpetualClassifier = "dashai_gbdt.perpetual_models:PerpetualClassifier"
+PerpetualRegression = "dashai_gbdt.perpetual_models:PerpetualRegression"
+
+[project.urls]
+Homepage = "https://github.com/DashAISoftware/dashai-gbdt"
+Issues = "https://github.com/DashAISoftware/dashai-gbdt/issues"
+DashAI = "https://github.com/DashAISoftware/DashAI"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
